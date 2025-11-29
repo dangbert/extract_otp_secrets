@@ -343,6 +343,12 @@ def extract_otps_from_camera(args: Args) -> Otps:
     cv2_qr = cv2.QRCodeDetector()
     cv2_qr_wechat = cv2.wechat_qrcode.WeChatQRCode()
     while True:
+
+        if otp_urls:
+            print("otp_urls:")
+            print(otp_urls)
+            exit(0)
+
         success, img = cam.read()
         new_otps_count = 0
         if not success:
